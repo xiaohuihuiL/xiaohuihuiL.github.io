@@ -1,0 +1,42 @@
+<section class="mood-section wide">
+  {% include posts-label.html name='mood picks' href="/moods" %}
+  <div class="mood-track" data-moods-target="track" data-about-target="wide">
+    {% assign sorted_moods = site.moods | sort: 'date' | reverse %}
+    {% for mood in sorted_moods limit: 4 %}
+      {% capture _ %}
+        {% increment mood_index %}
+      {% endcapture %}
+      {% if mood_index > 2 %}
+        {% assign loading="lazy" %}
+      {% else %}
+        {% assign loading="eager" %}
+      {% endif %}
+      <div class="mood" data-mood-id="{{ mood.id }}" data-controller="mood">
+
+        {% include moods-track-item.html mood=mood loading=loading %}
+
+        <template data-portal-target="template">
+          {% assign mood_content = mood.content | strip %}
+          {% if mood_content == "" or mood_content == nil or mood_content == blank %}{% assign mood_content = false %}{% endif %}
+          <div class="mood__portal{% if mood_content == false %} mood__portal--no-content{% endif %}" data-controller="mood" data-mood-id-value="{{ mood.id }}">
+            <div class="mood__header">
+              {% include moods-track-item.html mood=mood loading=loading imgTarget="moodImg" imgAction="load->mood#animateCover" wrapperAction="transitionend->mood#fixImg" %}
+              <div class="mood__info">
+                <div class="mood__title">{{ mood.title }}</div>
+                <div class="mood__time">
+                  <i class="icon-calendar"></i>
+                  <span class="mood__time--time">{{ mood.date | date: site.plainwhite.mood_time_format | append: " · "}}</span>
+                  <span class="mood__time--date">{{ mood.date | date: site.plainwhite.mood_date_format }}</span>
+                </div>
+              </div>
+            </div>
+            {% if mood_content %}
+              <div class="mood__content">{{ mood.content }}</div>
+            {% endif %}
+          </div>
+        </template>
+
+      </div>
+    {% endfor %}
+    </div>
+</section>

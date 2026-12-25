@@ -1,0 +1,67 @@
+media_queries:
+  wide_desktop: 'min-width: 1601px'
+  desktop: 'max-width: 1600px'
+  wide_tablet: 'max-width: 1200px'
+  tablet: 'max-width: 1024px'
+  mobile: 'max-width: 600px'
+
+presets:
+  common: &common
+    formats: [avif, webp]
+    format_quality:
+      avif:
+        320: 85
+        960: 60
+      webp:
+        320: 90
+        960: 70
+    dimension_attributes: true # Page reflow begone!
+    fallback_width: 1600
+    fallback_format: webp
+
+  default:
+    <<: *common
+    widths: [320, 640, 960, 1600]
+    media_widths: # Because a cell phone doesn't want 1600 pixels.
+      mobile: [320, 640] 
+      tablet: [640, 960]
+    sizes:
+      mobile: 100vw
+      tablet: 60vw
+      desktop: 960px
+    size: 1600px
+
+  mood:
+    <<: *common
+    widths: [280, 440, 960]
+    media_widths: # Because a cell phone doesn't want 1600 pixels.
+      mobile: [280, 440] 
+      tablet: [440, 960]
+    sizes:
+      mobile: 280px
+      desktop: 440px
+    size: 960px
+
+  avatar:
+    widths: [105, 150, 240]
+    formats: [avif, webp]
+    format_quality:
+      avif:
+        105: 95
+        240: 85
+      webp:
+        105: 100
+        240: 90
+    sizes:
+      mobile: 105px
+      tablet: 150px
+      desktop: 240px
+    size: 150px
+    fallback_width: 240
+    fallback_format: webp
+    dimension_attributes: true
+
+
+
+
+    

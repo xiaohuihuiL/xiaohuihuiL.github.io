@@ -1,46 +1,137 @@
-title: liwolf's blog
+# Site info
+title: "liwolf's blog"
+SEOTitle: "LIWOLF'S BLOG"
+keyword: "liwolf's life, Linux tips, technology, personal blog"
+chrome-tab-theme-color: "#ff94c2"
 author: liwolf
 email: 2608634952hui@gmail.com
-description: > # this means to ignore newlines until "show_exerpts:"
-  This is a personal blog.
-show_excerpts: true # set to true to show excerpts on the homepage
+description: "This is a personal blog."
+url: "https://xiaohuihuil.github.io"
+avatar: "/assets/portfolio.png"
 
-# Minima date format
+# Build configs
+destination: dist
+keep_files:
+  - "assets"
+  - "service-worker.js"
+  - "app"
+show_excerpts: true # set to true to show excerpts on the homepage
+permalink: pretty
+timezone: Asia/Shanghai
+exclude:
+  [
+    ".webpack-cache",
+    "package.json",
+    "README.md",
+    "webpack.common.js",
+    "webpack.prod.js",
+    "webpack.dev.js",
+    "_webpack",
+    ".eslintrc.yml",
+    ".rubocop.yml",
+    "Caddyfile",
+    "yarn.lock",
+    "vercel.json",
+    "api",
+    "yarn-error.log",
+    "babel.config.json",
+    "plainwhite.gemspec"
+  ]
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      javascript: pages
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      javascript: posts
+  - scope:
+      path: ""
+      type: "moods"
+    values:
+      javascript: posts
+multilingual: true
+
+# Gitalk settings
+gitalk_clientid: false
+# b4edc9ea059838b0bf4e
+
+# Disqus settings
+disqus_username: false
+
+# Netease settings
+netease_comment: false
+
+# Valine settings
+valine: false
+
+# sass:
+#   sass_dir: _sass
+#   style: compressed
+
 # refer to http://shopify.github.io/liquid/filters/date/ if you want to customize this
-sass:
-  sass_dir: _sass
 plainwhite:
   name: liwolf
-  tagline: Jnu Student
+  tagline: "Jnu Student"
   date_format: "%b %-d, %Y"
+  mood_date_format: "%b %-d, %Y"
+  mood_time_format: "%r"
+  mood_date_full_format: "%r · %b %-d, %Y"
   sitemap: true # set to true to generate sitemap.xml content
-  search: true # set to true to enable searchbar
   dark_mode: true # set to true to add dark mode toggle
-  portfolio_image: "assets/portfolio.png" # the path from the base directory of the site to the image to display (no / at the start)
-  html_lang: "en" # set the lang attribute of the <html> tag for the pages. See here for a list of codes: https://www.w3schools.com/tags/ref_country_codes.asp
-  condensed_mobile:
-    - home
-    - moods
-  # generate social links in footer
-  navigation: 
-    - title: My Mood
-      url: /moods
-  social_links:
-    # twitter: samarsault
-    github:  xiaohuihuiL
-    bilibili: 397704847/fans/follow?spm_id_from=333.999.0.0
-    # linkedIn: in/samarsault
-    #dribbble: jekyll
-    #flickr:   jekyll
-    #instagram: jekyll
-    #pinterest: jekyll
-    #youtube: jekyll
-    #facebook: jekyll
-    #soundcloud: jekyll
-    #telegram: jekyll
-    #gitlab: jekyll
-    #email: jekyll
+  navigation:
+    - title: About
+      url: "/about"
+      url_en: "/en-us/about/"
+    - title: Archive
+      url: "/archive"
+  sidebar:
+    - title: Home
+      url: "/"
+      url_en: "/en-us/"
+      icon: "icon-home"
+    - title: About
+      url: "/about"
+      url_en: "/en-us/about/"
+      icon: "icon-info"
+    - title: Archive
+      url: "/archive"
+      icon: "icon-archive"
+    - title: Love Incubator
+      url: "/love"
+      icon: "icon-heart-circled"
+    - title: Everybody Talks
+      url: "/talk"
+      icon: "icon-chat"
+  # analytics_id: "UA-159368053-1"
+  heap: false
+  heap_dev: "180019940"
+  heap_prod: "1629285273"
 
+  # generate social links in footer
+  social_links:
+    twitter: DotIN13
+    github: xiaohuihuiL
+    email: 2608634952hui@gmail.com
+    # linkedIn: in/thelehhman
+    rss: rss
+    # dribbble: jekyll
+    facebook: peter.zhang.1466
+    # weibo: DotIN13
+    # flickr:   jekyll
+    # instagram: jekyll
+    # linkedin: jekyll
+    # pinterest: jekyll
+    # youtube: DotIN13
+    # youtube_channel: UC8CXR0-3I70i1tfPg1PAE1g
+    # youtube_channel_name: CloudCannon
+    telegram: DotIN13
+    bilibili: 397704847/fans/follow?spm_id_from=333.999.0.0
+    # googleplus: +jekyll
+    # microdotblog: jekyll
     # Mastodon instances
     # mastodon:
     # - username: jekyll
@@ -50,14 +141,122 @@ plainwhite:
 
 # If you want to link only specific pages in your header, uncomment
 # this and add the path to the pages in order as they should show up
-#header_pages:
-# - about.md
+# header_pages:
+#  - about.md
 
 # Build settings
-remote-theme: plainwhite
+# theme: plainwhite
+
+collections:
+  moods:
+    sort_by: date
+    permalink: "/:collection/:year:month:day:hour:minute:second/:title/"
+    output: true
 
 plugins:
-  - jekyll-seo-tag
-#  - jekyll-feed
-# ./usr/local/Cellar/ruby@3.0/3.0.6_1/bin/bundle
-# bundle exec jekyll serve
+  - jekyll-paginate-v2
+  - jekyll-feed
+  - jekyll-minifier
+  - jekyll_picture_tag
+#   - jekyll-webp
+#   - jekyll-seo-tag
+
+kramdown:
+  auto_ids: true
+
+############################################################
+# Site configuration for the Jekyll 3 Pagination Gem
+# The values here represent the defaults if nothing is set
+pagination:
+  # Site-wide kill switch, disabled here it doesn't run at all
+  enabled: true
+
+  # Set to 'true' to enable pagination debugging. This can be enabled in the site config or only for individual pagination pages
+  debug: false
+
+  # The default document collection to paginate if nothing is specified ('posts' is default)
+  collection: "posts"
+
+  # How many objects per paginated page, used to be `paginate` (default: 0, means all)
+  per_page: 9
+
+  # The permalink structure for the paginated pages (this can be any level deep)
+  permalink: "/page/:num/" # Pages are index.html inside this folder (default)
+  #permalink: '/page/:num.html' # Pages are simple html files
+  #permalink: '/page/:num' # Pages are html files, linked jekyll extensionless permalink style.
+
+  # Optional the title format for the paginated pages (supports :title for original page title, :num for pagination page number, :max for total number of pages)
+  title: ":title"
+
+  # Limit how many pagenated pages to create (default: 0, means all)
+  limit: 0
+
+  # Optional, defines the field that the posts should be sorted on (omit to default to 'date')
+  sort_field: "date"
+
+  # Optional, sorts the posts in reverse order (omit to default decending or sort_reverse: true)
+  sort_reverse: true
+
+  # Optional, the default category to use, omit or just leave this as 'posts' to get a backwards-compatible behavior (all posts)
+  category: "posts"
+
+  # Optional, the default tag to use, omit to disable
+  tag: ""
+
+  # Optional, the default locale to use, omit to disable (depends on a field 'locale' to be specified in the posts,
+  # in reality this can be any value, suggested are the Microsoft locale-codes (e.g. en-us, en_GB) or simply the ISO-639 language code )
+  locale: ""
+
+  # Optional,omit or set both before and after to zero to disable.
+  # Controls how the pagination trail for the paginated pages look like.
+  trail:
+    before: 2
+    after: 2
+
+  # Optional, the default file extension for generated pages (e.g html, json, xml).
+  # Internally this is set to html by default
+  extension: html
+
+  # Optional, the default name of the index file for generated pages (e.g. 'index.html')
+  # Without file extension
+  indexpage: "index"
+
+############################################################
+
+jekyll-minifier:
+  exclude:
+    - "_webpack/"
+    - "assets/public/"
+  preserve_php: true # Default: false
+  remove_spaces_inside_tags: true # Default: true
+  remove_multi_spaces: true # Default: true
+  remove_comments: true # Default: true
+  remove_intertag_spaces: true # Default: false
+  remove_quotes: false # Default: false
+  compress_css: false # Default: true
+  compress_javascript: false # Default: true
+  compress_json: true # Default: true
+  simple_doctype: false # Default: false
+  remove_script_attributes: false # Default: false
+  remove_style_attributes: false # Default: false
+  remove_link_attributes: false # Default: false
+  remove_form_attributes: false # Default: false
+  remove_input_attributes: false # Default: false
+  remove_javascript_protocol: false # Default: false
+  remove_http_protocol: false # Default: false
+  remove_https_protocol: false # Default: false
+  preserve_line_breaks: false # Default: false
+  simple_boolean_attributes: false # Default: false
+  compress_js_templates: false # Default: false
+  # Enable ES6
+  uglifier_args:
+    harmony: false
+#######################################################
+
+############################################################
+# Site configuration for the Jekyll Picture Tag
+#
+picture:
+  source: _webpack/images
+  output: assets/public/images
+  suppress_warnings: true

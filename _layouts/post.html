@@ -1,39 +1,126 @@
 ---
 layout: default
 ---
+
 {%- assign date_format = site.plainwhite.date_format | default: "%b %-d, %Y" -%}
-<div class="post-container">
-  <a class="post-link" href="{{ page.url | relative_url }}">
-    <h2 class="post-title">{{ page.title | escape }}</h2>
-  </a>
+
+<!-- Get the posts with the same locale -->
+{% assign page_locale = page.locale | default: "zh-cn" %}
+{% assign locale_posts = site.posts | where: "locale", page_locale %}
+
+<!-- Get the previous and next post -->
+{% for post in locale_posts %}
+  {% if post.url == page.url %}
+  	{% assign pOffset = forloop.index0 | minus: 1 %}
+  	{% assign nOffset = pOffset | plus: 2 %}
+  	{% if forloop.first == false %}
+  	  {% assign next_post = locale_posts[pOffset] %}
+  	{% endif %}
+  	{% if forloop.last == false %}
+  	  {% assign previous_post = locale_posts[nOffset] %}
+  	{% endif %}
+  	{% break %}
+  {% endif %}
+{% endfor %}
+
+<article class="post-container post-article grid-contents d-contents">
+  <div class="post-actions d-flex {% if page.multilingual and page.multilingual.size > 1 %}multilingual{% endif %}">
+    {% if page.multilingual and page.multilingual.size > 1 %}
+      <div class="languages">
+        {% include multilingual-sel.html %}
+      </div>
+    {% endif %}
+
+    {% include post-share.html %}
+  </div>
+
+  {% include post-title.html post=page %}
+
   <div class="post-meta">
-    <div class="post-date"><i class="icon-calendar"></i>{{ page.date | date: date_format }}</div>
-    {%- if page.tags.size > 0 -%}
-    <ul class="post-categories">
+    {% if page.tags %}
+    <div class="post-tags">
       {%- for tag in page.tags -%}
-      <li>{{ tag }}</li>
+      <a
+        class="button tag"
+        href="{{ site.baseurl }}/archive/?tag={{ tag | url_encode }}"
+        title="{{ tag }}"
+        >{{ tag }}</a
+      >
       {%- endfor -%}
-    </ul>
-    {%- endif -%}
+    </div>
+    {% endif %}
+    {% if page.date %}
+    <div class="post-date">
+      <i class="icon-calendar"></i>{{ page.date | date: date_format }}
+    </div>
+    {% endif %}
   </div>
-  <div class="post">
-    {{ content }}
+
+  <div class="post-content grid-contents d-contents" data-controller="zooming">
+    {% include anchor-headings.html beforeHeading=true anchorBody="#" html=content %}
   </div>
-  {%- if site.plainwhite.disqus_shortname -%}
-  <div id="disqus_thread" style="margin-top:25px"></div>
+
+  {% include content-attribution.html %}
+
+  <div class="post-footer d-flex">
+    {% include post-share.html %}
+  </div>
+
+  <ul class="post-pager">
+    {% if next_post.url %}
+    <li class="pager--next">
+      <a
+        class="button"
+        href="{{ next_post.url | prepend: site.baseurl | replace: '//', '/' }}"
+        data-toggle="tooltip"
+        data-placement="top"
+        title="{{ next_post.title }}"
+      >
+        NEXT<br />
+        <span>{{ next_post.title }}</span>
+      </a>
+    </li>
+    {% endif %}
+    
+    {% if previous_post.url %}
+    <li class="pager--prev">
+      <a
+        class="button"
+        href="{{ previous_post.url | prepend: site.baseurl | replace: '//', '/' }}"
+        data-toggle="tooltip"
+        data-placement="top"
+        title="{{ previous_post.title }}"
+      >
+        PREV<br />
+        <span>{{ previous_post.title }}</span>
+      </a>
+    </li>
+    {% endif %}
+  </ul>
+
+  {% if site.valine %}
+  <div id="vcomments" data-controller="valine"></div>
+  {% endif %} {%- if site.plainwhite.disqus_shortname -%}
+  <div id="disqus_thread" style="margin-top: 25px"></div>
   <script>
     var disqus_config = function () {
-      this.page.url = '{{ page.url | absolute_url }}';
-      this.page.identifier = '{{ page.url | absolute_url }}';
+      this.page.url = "{{ page.url | absolute_url }}";
+      this.page.identifier = "{{ page.url | absolute_url }}";
     };
     (function () {
-      var d = document, s = d.createElement('script');
-      s.src = 'https://{{ site.plainwhite.disqus_shortname }}.disqus.com/embed.js';
-      s.setAttribute('data-timestamp', +new Date());
+      var d = document,
+        s = d.createElement("script");
+      s.src =
+        "https://{{ site.plainwhite.disqus_shortname }}.disqus.com/embed.js";
+      s.setAttribute("data-timestamp", +new Date());
       (d.head || d.body).appendChild(s);
     })();
   </script>
-  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
-      powered by Disqus.</a></noscript>
+  <noscript
+    >Please enable JavaScript to view the
+    <a href="https://disqus.com/?ref_noscript" rel="nofollow"
+      >comments powered by Disqus.</a
+    ></noscript
+  >
   {%- endif -%}
-</div>
+</article>

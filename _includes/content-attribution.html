@@ -1,0 +1,15 @@
+{% assign original_author = page.author | default: "DotIN13" %}
+{% if page.blogger_orig_url %}
+  {% assign original_url = page.blogger_orig_url %}
+{% else %}
+  {% capture original_url %}https://www.wannaexpresso.com{{ page.url }}{% endcapture %}
+{% endif %}
+<aside class="content-attribution" aria-label="Content attribution">
+  <p>
+    原作者：{{ original_author | escape }}。原文：
+    <a href="{{ original_url | escape }}" rel="noreferrer" target="_blank">{{ original_url | escape }}</a>。
+  </p>
+  <p>
+    本文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noreferrer" target="_blank">CC BY-SA 4.0</a> 许可转载；本站调整了站点信息与页面样式。
+  </p>
+</aside>
