@@ -190,9 +190,29 @@ main {
   li {
     font-size: 14px;
     float: left;
-    background-color: #e3e3e3;
+    background-color: #edf3f8;
+    color: #38688f;
     padding: 5px 20px;
-    border-radius: 2px;
+    border-radius: 3px;
+    transition: color 0.18s ease, background-color 0.18s ease;
+
+    &:nth-child(4n + 2) {
+      background-color: #edf5ef;
+      color: #42745b;
+    }
+    &:nth-child(4n + 3) {
+      background-color: #fbf2e6;
+      color: #99652a;
+    }
+    &:nth-child(4n + 4) {
+      background-color: #f2edf6;
+      color: #775c8e;
+    }
+    &:hover {
+      background-color: $linkColor;
+      color: #fff;
+    }
+
     @media screen and (max-width: $mobileW) {
       margin-top: 5px;
     }
@@ -219,6 +239,15 @@ main {
 }
 .post-link {
   text-decoration: none;
+
+  .post-title {
+    transition: color 0.2s ease;
+  }
+
+  &:hover .post-title,
+  &:focus-visible .post-title {
+    color: $linkColor;
+  }
 }
 
 .post-title {
@@ -245,8 +274,17 @@ main {
     margin-top: 0;
   }
 }
+.content > .site-navigation {
+  margin: 40px 30px 0;
+  margin-bottom: 0;
+}
+.content > .posts:not(.site-navigation),
+.content > .post-container {
+  max-width: 900px;
+  margin: 54px 30px 52px;
+}
 .post-container {
-  padding-left: 30px;
+  padding-left: 40px;
 }
 .post {
   font-family: "Merriweather", sans-serif;
@@ -278,6 +316,66 @@ main {
   display: flex;
   align-items: baseline;
   border-bottom: 1px solid #eee;
+}
+
+.site-navigation .theme-toggle {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $linkColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $linkColor;
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+}
+.site-navigation #posts-labelgroup > h1 + h1 {
+  margin-left: 14px !important;
+}
+.theme-toggle-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+@media screen and (max-width: $mobileW) {
+  .content > .site-navigation {
+    margin: 24px 10px 0;
+  }
+  .site-navigation #posts-labelgroup > h1 + h1 {
+    margin-left: 10px !important;
+  }
+  .content > .posts:not(.site-navigation),
+  .content > .post-container {
+    max-width: none;
+    margin: 36px 10px 44px;
+  }
+  .content > .post-container {
+    padding-left: 0;
+  }
+}
+@media screen and (max-width: $smallMobileW) {
+  .content > .site-navigation {
+    margin-top: 20px;
+  }
+  .content > .posts:not(.site-navigation),
+  .content > .post-container {
+    margin: 32px 10px 38px;
+  }
 }
 
 #posts-label {

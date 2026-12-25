@@ -45,9 +45,34 @@
 
 	.post-categories {
 		li {
-			background-color: #333;
-			color: #fff;
+			background-color: #243747;
+			color: #b9d8f1;
+
+			&:nth-child(4n + 2) {
+				background-color: #26392e;
+				color: #c1e2cb;
+			}
+			&:nth-child(4n + 3) {
+				background-color: #403326;
+				color: #f1d2aa;
+			}
+			&:nth-child(4n + 4) {
+				background-color: #382d40;
+				color: #dec9ed;
+			}
+			&:hover {
+				background-color: $dark_link_color;
+				color: #171717;
+			}
 		}
+	}
+
+	.post-link:hover .post-title,
+	.post-link:focus-visible .post-title {
+		color: $dark_link_color;
+	}
+	.post-link .post-title {
+		color: #f6f6f6;
 	}
 
 	a {
@@ -60,51 +85,42 @@
 		}
 	}
 
-	.posts-labelgroup {
-
-		border-bottom: 1px solid #333;
-		.search-results {
-			background-color: #333;
-
-			a {
-				color: white;
-
-				&:hover {
-					background-color: #171717;
-				}
-			}
-		}
-
-		.search-section i {
-			background-color: transparent;
-		}
+	.search-dialog {
+		border-color: rgba(255, 255, 255, 0.14);
+		background-color: rgba(32, 32, 32, 0.9);
 	}
-
-	.posts-labelgroup:hover {
-
-		i {
-			color: white;
-		}
-
-		input {
-			color: white;
-		}
+	.search-overlay {
+		background-color: rgba(0, 0, 0, 0.48);
 	}
-
-
-	.posts-labelgroup.focus-within {
-
-		.search-section {
-			background-color: #333;
-		}
+	.search-dialog-input {
+		border-color: rgba(255, 255, 255, 0.16);
+		background-color: rgba(20, 20, 20, 0.75);
+		color: #bbb;
 
 		input {
 			color: $dark_text_color;
 		}
+	}
+	.search-results {
+		color: #bbb;
 
-		i {
-			color: white;
+		.search-result {
+			color: $dark_text_color;
+
+			&:hover,
+			&:focus-visible {
+				background-color: rgba(77, 163, 255, 0.12);
+				color: $dark_link_color;
+			}
 		}
+		.search-empty {
+			color: #aaa;
+		}
+	}
+
+	.search-toggle,
+	.theme-toggle {
+		color: #ddd;
 	}
 }
 .dark table {

@@ -1,47 +1,58 @@
-function toggleDarkMode() {
-    const DARK_CLASS = 'dark';
+function getCookie(name) {
+    var match = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+    return match ? decodeURIComponent(match[2]) : null;
+}
 
-    var body = document.querySelector("body");
-    if (body.classList.contains(DARK_CLASS)) {
-        setCookie('theme', 'light');
-        body.classList.remove(DARK_CLASS);
-    } else {
-        setCookie('theme', 'dark');
-        body.classList.add(DARK_CLASS);
+function setCookie(name, value, days) {
+    var lifetime = days === undefined ? 365 : days;
+    var expires = new Date(Date.now() + lifetime * 24 * 60 * 60 * 1000).toUTCString();
+    document.cookie = name + '=' + encodeURIComponent(value) + ';path=/;SameSite=Lax;expires=' + expires;
+}
+
+function deleteCookie(name) {
+    setCookie(name, '', -1);
+}
+
+function updateThemeToggle() {
+    var toggle = document.getElementById('theme-toggle');
+    var icon = document.getElementById('theme-toggle-icon');
+    var isDark = document.body.classList.contains('dark');
+    var label = isDark ? '切换到浅色模式' : '切换到深色模式';
+
+    if (toggle) {
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('aria-pressed', String(isDark));
+        toggle.setAttribute('title', label);
+    }
+    if (icon) {
+        icon.textContent = isDark ? '☀' : '☾';
     }
 }
 
-function getCookie(name) {
-    var v = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
-    return v ? v[2] : null;
-}
-function setCookie(name, value, days) {
-    var d = new Date;
-    d.setTime(d.getTime() + 24*60*60*1000*days);
-    document.cookie = name + "=" + value + ";path=/;SameSite=strict;expires=" + d.toGMTString();
+function toggleDarkMode() {
+    var isDark = document.body.classList.toggle('dark');
+    setCookie('theme', isDark ? 'dark' : 'light');
+    updateThemeToggle();
 }
 
-function deleteCookie(name) { setCookie(name, '', -1); }
+(function () {
+    function initTheme() {
+        var savedTheme = getCookie('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark);
 
+        document.body.classList.toggle('dark', isDark);
+        updateThemeToggle();
 
-const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-var theme = getCookie('theme');
-if ( (theme === null && userPrefersDark) || theme === 'dark') {
-    var checkDarkDone = false;
-    function checkDark() {
-        if (!checkDarkDone) {
-            toggleDarkMode();
+        var toggle = document.getElementById('theme-toggle');
+        if (toggle) {
+            toggle.addEventListener('click', toggleDarkMode);
         }
-        checkDarkDone = true;
-    };
+    }
 
-    function toggleSwitch() {
-        document.querySelectorAll('.dark-mode-toggle').forEach(ti => ti.checked = true);
-    };
-
-    // Attempt both requestAnimationFrame and DOMContentLoaded, whichever comes first.
-    if (window.requestAnimationFrame) window.requestAnimationFrame(checkDark);
-    window.addEventListener('DOMContentLoaded', checkDark);
-
-    window.addEventListener('DOMContentLoaded', toggleSwitch);
-}
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTheme);
+    } else {
+        initTheme();
+    }
+})();

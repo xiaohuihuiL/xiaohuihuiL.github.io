@@ -1,48 +1,68 @@
 ---
 ---
 
-window.onload = function () {
-    var $searchbar = document.getElementById('searchbar');
-    var $searchResults = document.getElementById('search-results');
+(function () {
+    function initSearch() {
+        var search = document.querySelector('.search-container');
+        var toggle = document.getElementById('search-toggle');
+        var overlay = document.getElementById('search-overlay');
+        var input = document.getElementById('searchbar');
+        var results = document.getElementById('search-results');
 
-    if (!$searchbar || !$searchResults)
-        return;
+        if (!search || !toggle || !overlay || !input || !results || typeof SimpleJekyllSearch !== 'function') {
+            return;
+        }
 
-    SimpleJekyllSearch({
-        searchInput: $searchbar,
-        resultsContainer: $searchResults,
-        json: '{{ "/search.json" | relative_url }}',
-        searchResultTemplate: '<a href="{url}" target="_blank">{title}</a>',
-        noResultsText: ''
-    });
+        SimpleJekyllSearch({
+            searchInput: input,
+            resultsContainer: results,
+            json: input.dataset.searchUrl || '/search.json',
+            searchResultTemplate: '<a class="search-result" href="{url}"><span>{title}</span><span class="search-result-arrow" aria-hidden="true">↗</span></a>',
+            noResultsText: '<p class="search-empty">没有找到相关文章</p>',
+            limit: 10
+        });
 
-    /* hack ios safari unfocus */
-    if (/Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent))
-        document.body.firstElementChild.tabIndex = 1;
+        function openSearch() {
+            overlay.hidden = false;
+            document.body.classList.add('search-open');
+            toggle.setAttribute('aria-expanded', 'true');
+            input.focus();
+        }
 
-    var $labelGroup = document.querySelector(".posts-labelgroup");
-    var $postLabel = document.getElementById("posts-label");
-    var labelWidth = $postLabel.scrollWidth;
+        function closeSearch(restoreFocus) {
+            overlay.hidden = true;
+            document.body.classList.remove('search-open');
+            toggle.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) {
+                toggle.focus();
+            }
+        }
 
-    $postLabel.style.width = labelWidth + "px";
+        toggle.addEventListener('click', function () {
+            if (overlay.hidden) {
+                openSearch();
+            } else {
+                closeSearch();
+            }
+        });
 
-    $labelGroup.addEventListener("click", function (e) {
-        $searchResults.style.display = null;
-        $postLabel.style.width = "0";
-        $labelGroup.setAttribute("class", "posts-labelgroup focus-within");
-        $searchbar.focus();
-        e.stopPropagation();
-    }, false);
+        overlay.addEventListener('click', function (event) {
+            if (event.target === overlay) {
+                closeSearch(true);
+            }
+        });
 
-    $labelGroup.addEventListener("mouseleave", function () {
-        document.body.onclick = searchCollapse;
-    });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !overlay.hidden) {
+                closeSearch(true);
+            }
+        });
+    }
 
-    var searchCollapse = function (e) {
-        $searchResults.style.display = "none";
-        $labelGroup.setAttribute("class", "posts-labelgroup");
-        $postLabel.style.width = labelWidth + "px";
-        document.body.onclick = null;
-    };
-}
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSearch);
+    } else {
+        initSearch();
+    }
+})();
 
