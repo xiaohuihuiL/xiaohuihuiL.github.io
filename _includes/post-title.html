@@ -10,3 +10,4 @@
   <h2 class="post-subtitle">{{ include.post.subtitle }}</h2>
   {% endif %}
 </a>
+<div class="post-author">作者：{{ include.post.author | default: site.author | escape }}</div>
