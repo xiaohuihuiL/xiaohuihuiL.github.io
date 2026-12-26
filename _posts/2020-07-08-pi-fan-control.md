@@ -2,7 +2,8 @@
 layout: post
 title: "树莓派自动风扇控制系统"
 subtitle: "Raspberry Pi Fan Control"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Raspberry Pi
   - Linux

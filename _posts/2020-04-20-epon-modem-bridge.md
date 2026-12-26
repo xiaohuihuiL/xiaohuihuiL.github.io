@@ -2,7 +2,8 @@
 layout: post
 title: "将电信EPON光猫切换到桥接模式"
 subtitle: "EPON Optical Network Terminal on Bridge Mode"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Network
   - Modem

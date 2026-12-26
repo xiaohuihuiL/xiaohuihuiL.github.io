@@ -2,7 +2,8 @@
 layout: post
 title: "用Caddy2反向代理地下城世界"
 subtitle: "Reverse Proxy World of Dungeons with Caddy 2"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - WoD
   - Caddy

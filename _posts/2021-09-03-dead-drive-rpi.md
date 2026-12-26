@@ -2,7 +2,8 @@
 layout: post
 title: 又一次树莓派的宕机
 subtitle: Another Drop Dead of Raspberry Pi
-author: DotIN13
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Pi
   - Life

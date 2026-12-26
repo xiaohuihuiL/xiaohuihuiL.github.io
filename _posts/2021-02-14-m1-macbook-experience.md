@@ -2,7 +2,8 @@
 layout: post
 title: "M1 MacBook Air轻体验"
 subtitle: "First Impressions on the M1 MacBook Air"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Apple Silicon
   - MacBook

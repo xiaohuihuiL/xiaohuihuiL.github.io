@@ -2,7 +2,8 @@
 layout: post
 title: 阎学通老师的故事
 subtitle: Prof. Yan Xuetong, A Story To Take Home
-author: DotIN13
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Yan Xuetong
   - Life

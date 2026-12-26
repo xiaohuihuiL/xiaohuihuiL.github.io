@@ -2,7 +2,8 @@
 layout: post
 title: "FreeBSD 13，NextCloud 22，iPhone 13，留住我的照片"
 subtitle: "FreeBSD 13, NextCloud 22, iPhone 13, Save Ma Photos"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - FreeBSD
   - NextCloud

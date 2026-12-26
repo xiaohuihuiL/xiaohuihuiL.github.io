@@ -2,7 +2,8 @@
 layout: post
 title: "第三回 高清视频难兼容 快速同步急救场"
 subtitle: "Jellyfin on Manjaro: Intel Quick Sync Video Transcode"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 series: "Jellyfin x Manjaro"
 tags:
   - Jellyfin

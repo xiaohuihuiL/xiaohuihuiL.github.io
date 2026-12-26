@@ -2,7 +2,8 @@
 layout: post
 title: "在M1 Macbook上不使用Rosetta优雅地游玩Minecraft+Forge"
 subtitle: "Messing with Native Minecraft w/ Forge on M1 MacBook"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Apple Silicon
   - MacBook

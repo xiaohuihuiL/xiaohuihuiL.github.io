@@ -3,7 +3,8 @@ layout: post
 title: 如何优雅地开启Google Feed
 subtitle: How To Enable Google Feed in China
 date: '2020-01-12T20:36:00.005+08:00'
-author: DotIN13
+author: liwolf
+original_author: "DotIN13"
 tags:
 - Android Dev
 - Google

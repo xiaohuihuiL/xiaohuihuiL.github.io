@@ -2,7 +2,8 @@
 layout: post
 title: "主人"
 subtitle: "Host"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Life
   - Short Story

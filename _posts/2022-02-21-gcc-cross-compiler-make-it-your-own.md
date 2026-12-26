@@ -2,7 +2,8 @@
 layout: post
 title: "「天龙八部」年轻人的第一个GCC交叉编译器"
 subtitle: "GCC Cross Compiler, Make It Your Own"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Linux
   - Cross Compile

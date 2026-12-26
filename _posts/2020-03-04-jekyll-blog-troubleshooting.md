@@ -3,7 +3,8 @@ layout: post
 title: "Jekyll博客搭建答疑解惑"
 subtitle: "Jekyll Blog Troubleshooting"
 header-img: "_webpack/images/post-jekyll-troubleshooting/jekyll.png"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 header-mask: 0.6
 catalog: true
 tags:

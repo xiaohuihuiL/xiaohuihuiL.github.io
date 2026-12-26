@@ -2,7 +2,8 @@
 layout: post
 title: "在阿里云ECS上搭建Minecraft原版服务器"
 subtitle: "Vanilla Minecraft Server on Alibaba Cloud ECS"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Linux
   - Game

@@ -2,7 +2,8 @@
 layout: post
 title: "给WoD写Tampermonkey脚本的那些事儿"
 subtitle: "WoD Scripting Experience"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - WoD
   - Tampermonkey

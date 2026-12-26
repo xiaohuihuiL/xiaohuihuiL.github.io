@@ -2,7 +2,8 @@
 layout: post
 title: 享不可享：桥接802.1x协议无线网络
 subtitle: "Share The Unsharable: Bridging 802.1x Wireless Network"
-author: DotIN13
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Life
   - Raspberry Pi

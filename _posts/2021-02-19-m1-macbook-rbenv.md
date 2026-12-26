@@ -2,7 +2,8 @@
 layout: post
 title: "在M1 MacBook上优雅地安装Rbenv+Ruby"
 subtitle: "Using Rbenv+Ruby on M1 MacBook"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Apple Silicon
   - MacBook

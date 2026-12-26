@@ -2,7 +2,8 @@
 layout: post
 title: "小菜一碟：Sideloadly IPA侧载"
 subtitle: "A Sideloadly Side Dish for IPA Sideloaders"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Sideload
   - macOS

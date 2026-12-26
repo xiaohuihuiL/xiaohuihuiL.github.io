@@ -2,7 +2,8 @@
 layout: post
 title: "道德之于法律的目的"
 subtitle: "Morality As The Purpose of Law"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Courses
   - Jurisprudence

@@ -2,7 +2,8 @@
 layout: post
 title: iPhone 12，失而复得
 subtitle: iPhone 12, Lost And Found
-author: DotIN13
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Apple
   - Life

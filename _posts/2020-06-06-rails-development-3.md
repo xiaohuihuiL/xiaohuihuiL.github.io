@@ -2,7 +2,8 @@
 layout: post
 title: "RoR开发日志三 Capistrano + Puma + Caddy部署特辑"
 subtitle: "Ruby on Rails Development Log Three: Capistrano + Puma + Caddy"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Linux
   - Ruby

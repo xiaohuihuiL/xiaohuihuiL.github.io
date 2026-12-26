@@ -2,7 +2,8 @@
 layout: post
 title: "编写Jekyll摘要插件"
 subtitle: "Homemade Jekyll Excerpt Plugin"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Jekyll
   - Blog

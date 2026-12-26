@@ -2,7 +2,8 @@
 layout: post
 title: Capistrano部署中使用sudoers的那些安全风险
 subtitle: Security Vulnerabilities in Using Sudoers with Capistrano
-author: DotIN13
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Ruby
   - Capistrano

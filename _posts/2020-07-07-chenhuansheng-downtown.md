@@ -2,7 +2,8 @@
 layout: post
 title: "陈奂生上城"
 subtitle: "Chen Huansheng Downtown"
-author: "高晓声"
+author: liwolf
+original_author: "高晓声"
 tags:
   - Book
   - 高晓声

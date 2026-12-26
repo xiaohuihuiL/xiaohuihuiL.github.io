@@ -2,7 +2,8 @@
 layout: post
 title: "这就是上海"
 subtitle: "C'est la Shanghai"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Life
   - Short Story

@@ -2,7 +2,8 @@
 layout: post
 title: "第一回 反代难识子路径 配置文件需配套"
 subtitle: "Jellyfin on Manjaro: Caddy Reverse Proxy"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 series: "Jellyfin x Manjaro"
 tags:
   - Jellyfin

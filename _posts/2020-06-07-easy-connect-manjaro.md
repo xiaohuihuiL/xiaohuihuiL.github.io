@@ -2,7 +2,8 @@
 layout: post
 title: "如何在Manjaro Linux优雅地使用EasyConnect"
 subtitle: "Elegantly Use EasyConnect on Manjaro Linux"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Linux
   - EasyConnect

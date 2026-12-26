@@ -1,4 +1,4 @@
-{% assign original_author = page.author | default: "DotIN13" %}
+{% assign original_author = page.original_author | default: "DotIN13" %}
 {% if page.blogger_orig_url %}
   {% assign original_url = page.blogger_orig_url %}
 {% else %}
@@ -6,7 +6,7 @@
 {% endif %}
 <aside class="content-attribution" aria-label="Content attribution">
   <p>
-    原作者：{{ original_author | escape }}。原文：
+    本站署名：{{ page.author | default: site.author | escape }}；原作者：{{ original_author | escape }}。原文：
     <a href="{{ original_url | escape }}" rel="noreferrer" target="_blank">{{ original_url | escape }}</a>。
   </p>
   <p>

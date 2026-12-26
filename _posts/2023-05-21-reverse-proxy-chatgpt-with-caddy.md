@@ -2,7 +2,8 @@
 layout: post
 title: "这篇文章来得不太晚：Caddy反向代理ChatGPT"
 subtitle: "ChatGPT Reverse Proxy with Caddy"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - ChatGPT
   - OpenAI

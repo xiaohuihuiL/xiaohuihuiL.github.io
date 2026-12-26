@@ -2,7 +2,8 @@
 layout: post
 title: Ruby学习心得
 subtitle: Learning Ruby
-author: DotIN13
+author: liwolf
+original_author: "DotIN13"
 catalog: true
 tags:
   - Programming Language

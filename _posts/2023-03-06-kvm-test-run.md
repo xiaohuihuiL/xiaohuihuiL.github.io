@@ -2,7 +2,8 @@
 layout: post
 title: "Ununtu虚拟机，但KVM+RDP"
 subtitle: "Ubuntu KVM + RDP Test Run"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Linux
   - Ubuntu

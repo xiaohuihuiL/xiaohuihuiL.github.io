@@ -2,7 +2,8 @@
 layout: post
 title: "如何优雅地在OpenWrt使用UU加速器"
 subtitle: "Using UU Router with OpenWrt"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - UU Router
   - OpenWrt

@@ -1,7 +1,8 @@
 ---
 layout: post
 title: "The monopoly of LLMs: Challenges imposed by ChatGPT and OpenAI"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - LLM
   - NLP

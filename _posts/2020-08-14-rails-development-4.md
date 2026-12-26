@@ -2,7 +2,8 @@
 layout: post
 title: "RoR开发日志四"
 subtitle: "Ruby on Rails Development Log Four"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Linux
   - Ruby

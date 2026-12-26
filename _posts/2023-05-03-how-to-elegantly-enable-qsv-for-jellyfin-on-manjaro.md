@@ -3,7 +3,8 @@ layout: post
 title: "在Manjaro上优雅地使用QSV加速Jellyfin转码（自动挡）"
 subtitle: "How to Elegantly (And Automatically) Enable QSV for Jellyfin on Manjaro"
 series: "Jellyfin x Manjaro"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Jellyfin
   - Manjaro

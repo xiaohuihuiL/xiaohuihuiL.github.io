@@ -2,7 +2,8 @@
 layout: post
 title: "十五天的战友"
 subtitle: "Comrade of Fifteen Days"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Life
   - Monologue

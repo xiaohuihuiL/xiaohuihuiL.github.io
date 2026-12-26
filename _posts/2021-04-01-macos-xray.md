@@ -2,7 +2,8 @@
 layout: post
 title: 优雅地理解Xray+VLESS+XTLS
 subtitle: Understanding and Utilizing Xray, VLESS and XLTS
-author: DotIN13
+author: liwolf
+original_author: "DotIN13"
 tags:
   - macOS
   - VLESS

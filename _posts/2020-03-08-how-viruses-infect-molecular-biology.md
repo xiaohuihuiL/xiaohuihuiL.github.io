@@ -2,7 +2,8 @@
 layout: post
 title: "高中生物：遗传物质的转录与翻译"
 subtitle: "How Viruses Infect: Molecular Biology Simplified"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Biology
   - Transcription

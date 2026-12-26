@@ -2,7 +2,8 @@
 layout: post
 title: macOS Mail里改了密码就登陆不上的126邮箱
 subtitle: "126 Mailbox Login Error on macOS Mail after Password Reset"
-author: DotIN13
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Life
   - macOS

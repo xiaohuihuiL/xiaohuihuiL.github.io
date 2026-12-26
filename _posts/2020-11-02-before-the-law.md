@@ -2,7 +2,8 @@
 layout: post
 title: "法律门前"
 subtitle: "Before the Law"
-author: "Franz Kafka"
+author: liwolf
+original_author: "Franz Kafka"
 tags:
   - 卡夫卡
   - Jurisprudence

@@ -2,7 +2,8 @@
 layout: post
 title: "再一次，学代会"
 subtitle: "Another Time, SU Election"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - Life
 typora-root-url: ../

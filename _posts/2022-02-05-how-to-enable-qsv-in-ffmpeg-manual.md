@@ -2,7 +2,8 @@
 layout: post
 title: "让FFmpeg用上QSV编码器（手动挡）"
 subtitle: "How to Enable QSV for FFmpeg on Ubuntu (Manual)"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - FFmpeg
   - Intel QSV

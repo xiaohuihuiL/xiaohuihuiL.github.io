@@ -3,7 +3,8 @@ layout: post
 title: "从GitHub Page迁移到Zeit Now"
 subtitle: "Moving Jekyll Blog to Zeit Now"
 header-img: "_webpack/images/post-jekyll-troubleshooting/jekyll.png"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 header-mask: 0.6
 tags:
   - Linux

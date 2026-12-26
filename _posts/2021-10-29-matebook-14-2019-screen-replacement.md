@@ -2,7 +2,8 @@
 layout: post
 title: "换一块屏幕，换一个心情"
 subtitle: "A New Screen for A Good Heart"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - MateBook
   - Huawei

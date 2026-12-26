@@ -2,7 +2,8 @@
 layout: post
 title: "第二回 目录添加总失败 权限设置有名堂"
 subtitle: "Jellyfin on Manjaro: Parent Directory Permissions"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 series: "Jellyfin x Manjaro"
 tags:
   - Jellyfin

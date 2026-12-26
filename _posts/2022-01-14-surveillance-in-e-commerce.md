@@ -2,7 +2,8 @@
 layout: post
 title: "现代电商活动中的“自愿监视”"
 subtitle: "\"Voluntary Surveillance\" in Modern E-commerce Activities"
-author: "DotIN13"
+author: liwolf
+original_author: "DotIN13"
 tags:
   - E-commerce
   - Life
